@@ -10,21 +10,15 @@ struct TranslationView: View {
         VStack(spacing: 0) {
             topBar
 
-            ScrollView {
-                VStack(alignment: .leading, spacing: 14) {
-                    pageHeader
-                    StyleShelf()
-                        .disabled(model.isTranslating)
-                        .opacity(model.isTranslating ? 0.72 : 1)
-                    translationDesk
-                }
-                .frame(maxWidth: 1000)
-                .padding(.horizontal, 34)
-                .padding(.top, 12)
-                .padding(.bottom, 50)
-                .frame(maxWidth: .infinity)
+            VStack(alignment: .leading, spacing: 14) {
+                StyleShelf()
+                translationDesk
             }
-            .scrollIndicators(.never)
+            .frame(maxWidth: 1000)
+            .padding(.horizontal, 34)
+            .padding(.top, 14)
+            .padding(.bottom, 24)
+            .frame(maxWidth: .infinity, maxHeight: .infinity, alignment: .top)
         }
         .onAppear { focusInput() }
         .onChange(of: model.focusToken) { _, _ in focusInput() }
@@ -46,58 +40,21 @@ struct TranslationView: View {
         .frame(maxWidth: .infinity)
     }
 
-    private var pageHeader: some View {
-        HStack(alignment: .center, spacing: 18) {
-            VStack(alignment: .leading, spacing: 3) {
-                HStack(alignment: .firstTextBaseline, spacing: 10) {
-                    Text("西语翻译")
-                        .font(RFont.pageTitle)
-                        .foregroundStyle(RColor.textPrimary)
-                    Text("TRADUCCIÓN")
-                        .font(RFont.ui(9, weight: .semibold))
-                        .tracking(1.7)
-                        .foregroundStyle(RColor.accent.opacity(0.82))
-                }
-            }
-            Spacer(minLength: 12)
-            languageMark
-        }
-        .frame(minHeight: 44, alignment: .center)
-    }
-
-    private var languageMark: some View {
-        HStack(spacing: 9) {
-            Text("A")
-                .font(RFont.latin(19, weight: .semibold))
-            Image(systemName: "arrow.left.arrow.right")
-                .font(.system(size: 10, weight: .semibold))
-                .foregroundStyle(RColor.accent.opacity(0.72))
-            Text("文")
-                .font(RFont.ui(18, weight: .semibold))
-        }
-        .foregroundStyle(RColor.accent)
-        .padding(.horizontal, 14)
-        .frame(height: 40)
-        .background(RColor.accentSoft, in: Capsule())
-        .overlay(Capsule().strokeBorder(RColor.accent.opacity(0.16), lineWidth: 1))
-        .accessibilityHidden(true)
-    }
-
     private var translationDesk: some View {
         HStack(alignment: .center, spacing: 0) {
             SourcePanel(inputFocused: $inputFocused)
-                .frame(maxWidth: .infinity)
-                .frame(height: 430)
+                .frame(maxWidth: .infinity, maxHeight: .infinity)
 
             SwapDirectionButton {
                 model.swapDirection()
             }
-            .frame(width: 54)
+            .frame(width: 68)
 
             ResultPanel()
-                .frame(maxWidth: .infinity)
-                .frame(height: 430)
+                .frame(maxWidth: .infinity, maxHeight: .infinity)
         }
+        .frame(maxHeight: .infinity)
+        .frame(minHeight: 320)
     }
 
     private func focusInput() {
@@ -391,9 +348,14 @@ private struct ResultPanel: View {
     }
 
     private var emptyState: some View {
-        IllustrationIcon(name: .conversation, fallbackSize: 24)
-            .frame(width: 62, height: 56)
-            .padding(.horizontal, 24)
-            .frame(maxWidth: .infinity, maxHeight: .infinity)
+        VStack(spacing: 14) {
+            IllustrationIcon(name: .conversation, fallbackSize: 24)
+                .frame(width: 62, height: 56)
+            Text("输入原文后自动翻译")
+                .font(RFont.callout)
+                .foregroundStyle(RColor.textTertiary)
+        }
+        .padding(.horizontal, 24)
+        .frame(maxWidth: .infinity, maxHeight: .infinity)
     }
 }

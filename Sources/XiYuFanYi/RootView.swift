@@ -21,22 +21,28 @@ struct RootView: View {
 
             GeometryReader { proxy in
                 let scale = AppScale.factor
-                Group {
-                    if model.showSettings {
-                        SettingsView()
-                            .frame(maxWidth: .infinity, maxHeight: .infinity)
-                            .transition(.opacity)
-                    } else {
-                        TranslationView()
-                            .frame(maxWidth: .infinity, maxHeight: .infinity)
+                VStack(spacing: 0) {
+                    Group {
+                        if model.showSettings {
+                            SettingsView()
+                                .frame(maxWidth: .infinity, maxHeight: .infinity)
+                                .transition(.opacity)
+                        } else {
+                            TranslationView()
+                                .frame(maxWidth: .infinity, maxHeight: .infinity)
+                        }
                     }
+                    .frame(maxWidth: .infinity, maxHeight: .infinity)
+
+                    HStack(spacing: 0) {
+                        utilityFooter
+                        Spacer(minLength: 0)
+                    }
+                    .padding(.leading, 20)
+                    .padding(.bottom, 16)
+                    .padding(.top, 8)
                 }
                 .frame(width: proxy.size.width / scale, height: proxy.size.height / scale)
-                .overlay(alignment: .bottomLeading) {
-                    utilityFooter
-                        .padding(.leading, 6)
-                        .padding(.bottom, 24)
-                }
                 .scaleEffect(scale, anchor: .topLeading)
             }
             .ignoresSafeArea(.container, edges: .top)
@@ -61,26 +67,29 @@ struct RootView: View {
             Button {
                 model.openSettings()
             } label: {
-                HStack(spacing: 2) {
+                HStack(spacing: 6) {
                     Circle()
-                        .fill(model.keychainHasKey ? RColor.success : RColor.textTertiary)
-                        .frame(width: 4, height: 4)
-                    Text("AI")
-                        .font(RFont.ui(8, weight: .medium))
-                        .foregroundStyle(RColor.textTertiary)
+                        .fill(model.keychainHasKey ? RColor.success : RColor.warning)
+                        .frame(width: 6, height: 6)
+                    Text(model.keychainHasKey ? "AI 已就绪" : "AI 未配置")
+                        .font(RFont.ui(10, weight: .medium))
+                        .foregroundStyle(RColor.textSecondary)
+                        .lineLimit(1)
                 }
-                .frame(width: 26, height: 26)
-                .background(RColor.cardWash.opacity(0.9), in: Circle())
-                .overlay(Circle().strokeBorder(RColor.subtleBorder.opacity(0.7), lineWidth: 1))
-                .contentShape(Circle())
+                .padding(.horizontal, 9)
+                .frame(height: 26)
+                .background(RColor.cardWash.opacity(0.9), in: Capsule())
+                .overlay(Capsule().strokeBorder(RColor.subtleBorder.opacity(0.7), lineWidth: 1))
+                .contentShape(Capsule())
             }
             .buttonStyle(.plain)
             .help(model.keychainHasKey ? "DeepSeek 已配置，可开始翻译" : "在设置中保存 DeepSeek Key 后即可翻译")
+            .accessibilityLabel(model.keychainHasKey ? "DeepSeek 已配置" : "DeepSeek 未配置，打开设置")
 
             Button {
                 model.openSettings()
             } label: {
-                IllustrationIcon(name: .setting, fallbackSize: 11)
+                IllustrationIcon(name: .setting, fallbackSize: 12)
                     .frame(width: 16, height: 16)
                     .frame(width: 26, height: 26)
                     .background(RColor.cardWash.opacity(0.92), in: Circle())
