@@ -24,7 +24,9 @@ struct TranslationView: View {
                 }
                 .frame(maxWidth: 1000)
                 .padding(.horizontal, compact ? 14 : 34)
-                .padding(.top, compact ? 10 : 14)
+                // Compact panels start at the window top, so leave room for the
+                // traffic lights before the first row of content.
+                .padding(.top, compact ? 38 : 14)
                 .padding(.bottom, compact ? 14 : 24)
                 .frame(maxWidth: .infinity, maxHeight: .infinity, alignment: .top)
             }
