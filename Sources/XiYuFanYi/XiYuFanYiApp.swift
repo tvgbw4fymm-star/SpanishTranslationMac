@@ -24,7 +24,8 @@ struct XiYuFanYiApp: App {
             RootView()
                 .environmentObject(model)
                 .preferredColorScheme(preferredScheme)
-                .frame(minWidth: 980, minHeight: 720)
+                .frame(minWidth: RLayout.minWindowSize.width,
+                       minHeight: RLayout.minWindowSize.height)
         }
         .windowStyle(.hiddenTitleBar)
         .windowResizability(.contentMinSize)

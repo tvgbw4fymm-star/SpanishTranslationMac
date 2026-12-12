@@ -74,6 +74,14 @@ enum AppScale {
     static let factor: CGFloat = 1.1
 }
 
+enum RLayout {
+    /// Smallest allowed window, shared by the SwiftUI scene and the NSWindow.
+    static let minWindowSize = CGSize(width: 560, height: 400)
+    /// Below either threshold the chrome collapses to the two translation panels.
+    static let compactWidth: CGFloat = 880
+    static let compactHeight: CGFloat = 520
+}
+
 enum RFont {
     static let family = "LXGW WenKai Light"
     /// Latin / Spanish text uses Avenir Next; Chinese keeps the bundled WenKai.
@@ -312,6 +320,7 @@ struct TonePill: View {
             }
             Text(text)
                 .font(RFont.caption.weight(.medium))
+                .lineLimit(1)
         }
         .foregroundStyle(foreground)
         .padding(.horizontal, 9)
@@ -387,7 +396,8 @@ struct WindowChromeConfigurator: NSViewRepresentable {
         window.styleMask.insert(.fullSizeContentView)
         window.isOpaque = false
         window.backgroundColor = .clear
-        window.minSize = NSSize(width: 980, height: 720)
+        window.minSize = NSSize(width: RLayout.minWindowSize.width,
+                                height: RLayout.minWindowSize.height)
         window.title = "西语翻译"
         window.contentView?.wantsLayer = true
     }

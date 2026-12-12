@@ -50,6 +50,41 @@ struct StyleShelf: View {
     }
 }
 
+/// Compact-mode replacement for the style shelf: the same controls inside a
+/// popover anchored to the result panel's style pill.
+struct StylePopoverContent: View {
+    @EnvironmentObject private var model: AppModel
+
+    var body: some View {
+        VStack(alignment: .leading, spacing: 14) {
+            VStack(alignment: .leading, spacing: 7) {
+                Text("语气")
+                    .font(RFont.eyebrow)
+                    .foregroundStyle(RColor.textTertiary)
+                RegisterSegmentedControl()
+            }
+
+            VStack(alignment: .leading, spacing: 7) {
+                Text("西语地区")
+                    .font(RFont.eyebrow)
+                    .foregroundStyle(RColor.textTertiary)
+
+                LazyVGrid(columns: [GridItem(.adaptive(minimum: 86), spacing: 6)],
+                          alignment: .leading, spacing: 6) {
+                    ForEach(TranslationRegion.allCases) { region in
+                        RegionChip(region: region, isSelected: model.region == region) {
+                            model.setRegion(region)
+                        }
+                    }
+                }
+            }
+        }
+        .padding(16)
+        .frame(width: 320)
+        .background(RColor.cardWash)
+    }
+}
+
 private struct RegisterSegmentedControl: View {
     @EnvironmentObject private var model: AppModel
     @Namespace private var registerNamespace
